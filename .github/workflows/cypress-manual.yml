@@ -1,6 +1,12 @@
-name: Cypress E2E - Execução manual
+name: Cypress E2E
 
 on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       browser:
@@ -27,12 +33,12 @@ jobs:
           cache: "npm"
 
       - name: Instalar dependências
-        run: npm install
+        run: npm ci
 
       - name: Executar testes Cypress
         uses: cypress-io/github-action@v6
         with:
-          browser: ${{ inputs.browser }}
+          browser: ${{ inputs.browser || 'chrome' }}
           headless: true
 
       - name: Guardar screenshots em caso de falha
